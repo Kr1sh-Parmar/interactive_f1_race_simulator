@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/*
+  F1 Nexus — instrument, not dashboard.
+
+  One governing rule: colour is data, never decoration. Every chrome value below is
+  achromatic. The only saturated colours in the system are the ones that carry meaning
+  in the sport — FIA timing purple/green/yellow, flag red, Pirelli compounds, team
+  identity. If a colour appears on screen, it means something happened.
+*/
+:root {
+  --bg: #0b0e12;
+  --panel: #12161c;
+  --panel-2: #171d25;
+  --line: #1e252e;
+  --text: #e6eaef;
+  --muted: #7a8593;
+
+  /* semantic only */
+  --purple: #b24bf3; /* session best */
+  --green: #00d46a;  /* personal best */
+  --yellow: #ffd500; /* slower, yellow flag */
+  --red: #ff2a2a;    /* red flag, braking */
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-text: var(--text);
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-plex-sans), system-ui, sans-serif;
+  /* Every number on this page is a measurement; digits must not shift width as they tick. */
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* The instrument is rectilinear — every real timing screen is. */
+button,
+input {
+  border-radius: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
